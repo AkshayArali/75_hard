@@ -48,16 +48,16 @@ If GitHub asks you to log in, use your credentials or a Personal Access Token.
 1. On GitHub, open your repo **75_hard**.
 2. Go to **Settings** → **Pages** (left sidebar).
 3. Under **Build and deployment**:
-   - **Source:** select **GitHub Actions** (not “Deploy from a branch”).
-4. Save. You don’t need to choose a branch or folder; the workflow will deploy for you.
+   - **Source:** select **Deploy from a branch**. **Branch:** choose **gh-pages** and **/ (root)**.
+4. Save. You don’t need to choose a branch or folder; the workflow pushes the built app to **gh-pages** on each run.
 
 ---
 
 ## Step 4: Run the deployment workflow
 
 1. Go to the **Actions** tab in your repo.
-2. You should see the workflow **“Deploy to GitHub Pages”** running (triggered by your push to **main**).
-3. Wait until it finishes (green checkmark).
+2. The workflow runs on every push to **main**. To run it now: **Actions** → **Deploy to GitHub Pages** → **Run workflow**. You may see the workflow **“Deploy to GitHub Pages”** running (triggered by your push to **main**).
+3. Wait until it finishes (green checkmark). It builds the app and pushes the result to **gh-pages**.
 4. If it fails, open the run and check the logs for errors.
 
 ---
@@ -101,6 +101,7 @@ The app will work offline after the first load.
 
 | Issue | What to do |
 |-------|------------|
-| 404 or blank page | Confirm the URL has the repo name: `...github.io/75_hard/` (trailing slash). Clear cache or try in a private window. |
+| **"Not Found" / 404 when deploying** | Use **Deploy from a branch** (not "GitHub Actions") and set branch to **gh-pages**, folder **/ (root)**. Then re-run the workflow. |
+| 404 or blank page on the site | Confirm the URL has the repo name: `...github.io/75_hard/` (trailing slash). Clear cache or try in a private window. |
 | Workflow fails | In **Actions**, open the failed run and read the error (e.g. `npm ci` or build errors). Fix in code, commit, push. |
-| Site not updating | Wait 1–2 minutes after push. Hard refresh (Ctrl+Shift+R or Cmd+Shift+R) or clear cache. |
+| Site not updating | Wait 1–2 minutes after the workflow completes. Hard refresh (Ctrl+Shift+R or Cmd+Shift+R) or clear cache. |
